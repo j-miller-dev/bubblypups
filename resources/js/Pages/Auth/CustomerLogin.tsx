@@ -1,4 +1,5 @@
-import { Head, Link, useForm } from "@inertiajs/react";
+import { Head, Link, useForm, usePage } from "@inertiajs/react";
+import { DemoCredentials, type DemoProps } from "@/Components/ui/DemoBanner";
 import MainLayout from "@/Layouts/MainLayout";
 import { Container } from "@/Components/layout";
 import { CalendarDaysIcon } from "@heroicons/react/20/solid";
@@ -9,6 +10,7 @@ export default function CustomerLogin({ status }: { status?: string }) {
         password: "",
         remember: false as boolean,
     });
+    const { demo } = usePage<{ demo: DemoProps | null }>().props;
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -53,6 +55,13 @@ export default function CustomerLogin({ status }: { status?: string }) {
                                 <div className="mb-5 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-sm font-medium text-green-700">
                                     {status}
                                 </div>
+                            )}
+
+                            {demo && (
+                                <DemoCredentials
+                                    email={demo.customerEmail}
+                                    onUse={(email, password) => setData({ ...data, email, password })}
+                                />
                             )}
 
                             <form onSubmit={submit} className="space-y-5">
