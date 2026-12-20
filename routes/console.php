@@ -12,6 +12,13 @@ Schedule::command('appointments:send-reminders')
     ->dailyAt('09:00')
     ->timezone('Australia/Melbourne');
 
+// Portfolio demo: rebuild the fictional data every night so visitors start fresh.
+if (config('demo.enabled')) {
+    Schedule::command('migrate:fresh', ['--seed' => true, '--seeder' => 'Database\\Seeders\\DemoSeeder', '--force' => true])
+        ->dailyAt(config('demo.reset_at'))
+        ->timezone('Australia/Melbourne');
+}
+
 // Provide a helpful fallback for `php artisan tinker` when Tinker isn't installed (e.g., prod or --no-dev installs).
 if (! class_exists(\Laravel\Tinker\Console\TinkerCommand::class)) {
     Artisan::command('tinker', function () {

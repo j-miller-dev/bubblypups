@@ -1,3 +1,4 @@
+import DemoBanner from "@/Components/ui/DemoBanner";
 import { useState, type ReactNode } from "react";
 import {
     Dialog,
@@ -229,6 +230,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                     </div>
                 </div>
 
+                <DemoBanner />
                 <main className="py-8">
                     <div className="px-4 sm:px-6 lg:px-8">{children}</div>
                 </main>

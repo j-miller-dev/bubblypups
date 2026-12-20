@@ -2,6 +2,7 @@ import React from 'react';
 import { Head } from '@inertiajs/react';
 import { Navbar, Footer } from '@/Components/layout';
 import Toast from '@/Components/ui/Toast';
+import DemoBanner from '@/Components/ui/DemoBanner';
 
 
 interface MainLayoutProps {
@@ -23,6 +24,7 @@ export default function MainLayout({
       </Head>
       <Toast />
       <div className="flex min-h-screen flex-col overflow-hidden">
+        <DemoBanner />
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />

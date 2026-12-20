@@ -46,6 +46,11 @@ class HandleInertiaRequests extends Middleware
             'businessPhoneDisplay' => config('business.phone_display'),
             'businessInstagramUrl' => config('business.instagram_url'),
             'bookingWindowWeeks' => (int) Setting::get('booking_window_weeks', 4),
+            'demo' => config('demo.enabled') ? [
+                'adminEmail' => config('demo.admin_email'),
+                'customerEmail' => config('demo.customer_email'),
+                'password' => config('demo.password'),
+            ] : null,
         ];
     }
 }

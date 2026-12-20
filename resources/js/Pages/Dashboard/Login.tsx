@@ -1,5 +1,6 @@
 import MainLayout from "@/Layouts/MainLayout.tsx";
-import { useForm } from "@inertiajs/react";
+import { useForm, usePage } from "@inertiajs/react";
+import { DemoCredentials, type DemoProps } from "@/Components/ui/DemoBanner";
 import { LockClosedIcon, EnvelopeIcon } from "@heroicons/react/20/solid";
 
 export default function Login() {
@@ -8,6 +9,7 @@ export default function Login() {
         password: "",
         remember: false as boolean,
     });
+    const { demo } = usePage<{ demo: DemoProps | null }>().props;
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -47,6 +49,13 @@ export default function Login() {
 
                     {/* Card */}
                     <div className="card p-8">
+                        {demo && (
+                            <DemoCredentials
+                                email={demo.adminEmail}
+                                onUse={(email, password) => setData({ ...data, email, password })}
+                            />
+                        )}
+
                         <form onSubmit={handleSubmit} className="space-y-5">
                             <div>
                                 <label htmlFor="email" className="label">

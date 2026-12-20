@@ -1,3 +1,4 @@
+import DemoBanner from "@/Components/ui/DemoBanner";
 import React, { useState } from "react";
 import {
     Dialog,
@@ -239,6 +240,8 @@ export default function CustomerLayout({
                     </DialogPanel>
                 </div>
             </Dialog>
+
+            <DemoBanner />
 
             {/* Page content */}
             <main>
